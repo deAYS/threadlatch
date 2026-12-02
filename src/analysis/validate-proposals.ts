@@ -18,6 +18,16 @@ export type ValidationResult =
       matches: Array<{ messageId: string; quote: string; positions: number[] }>;
     }
   | { ok: false; errors: string[]; code: ErrorCode };
+const NOTE_LIMIT = 4000;
+// Review labels are prepended to the model's note. If that pushes the note past
+// the schema limit, shorten the model's part and say so in the note itself.
+function labelNote(label: string, note: string): string {
+  if (label.length + note.length <= NOTE_LIMIT) return label + note;
+  const marker = (n: number) => ` [model note shortened by ${n} characters]`;
+  let kept = note.slice(0, NOTE_LIMIT - label.length - marker(note.length).length);
+  if (/[\uD800-\uDBFF]$/.test(kept)) kept = kept.slice(0, -1);
+  return label + kept + marker(note.length - kept.length);
+}
 export function validateProposalBatch(raw: string, request: AnalysisRequest): ValidationResult {
   try {
     let input = raw.trim();
@@ -86,23 +96,22 @@ export function validateProposalBatch(raw: string, request: AnalysisRequest): Va
       }
       if (c.operation !== 'add' && c.operation !== 'conflict' && !clearUser) {
         c.operation = 'conflict';
-        c.note = 'Unresolved: no clear user authority for this change. ' + c.note;
+        c.note = labelNote('Unresolved: no clear user authority for this change. ', c.note);
       }
       if (c.operation === 'supersede' && c.item?.status !== 'active') {
         c.operation = 'conflict';
-        c.note =
-          'Unresolved: an unapproved replacement cannot remove a current decision. ' + c.note;
+        c.note = labelNote(
+          'Unresolved: an unapproved replacement cannot remove a current decision. ',
+          c.note,
+        );
       }
       if (c.operation === 'add' && c.item?.status === 'active' && crossBranch) {
         c.item.status = 'proposed';
-        c.note = ('Unresolved: source belongs to another revision branch. ' + c.note).slice(
-          0,
-          4000,
-        );
+        c.note = labelNote('Unresolved: source belongs to another revision branch. ', c.note);
       }
       if (c.operation !== 'add' && c.operation !== 'conflict' && crossBranch) {
         c.operation = 'conflict';
-        c.note = 'Unresolved: source belongs to another revision branch. ' + c.note;
+        c.note = labelNote('Unresolved: source belongs to another revision branch. ', c.note);
       }
     }
     return { ok: true, batch, matches };

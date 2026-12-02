@@ -8,7 +8,7 @@ const escape = (text: string) =>
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/([\\`*_{}[\]()#!|])/g, '\\$1')
-    .replace(/\r?\n/g, '\n> ');
+    .replace(/\r\n|\r|\n/g, '\n> ');
 export function buildHandoff(
   revision: Revision,
   options: { maxCodePoints: 8000 | 24000; includeEvidence: boolean; itemIds?: string[] },
