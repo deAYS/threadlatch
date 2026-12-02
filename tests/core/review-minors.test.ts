@@ -68,10 +68,21 @@ describe('review labels on model notes', () => {
     expect(r.batch.changes[0].note.endsWith(note)).toBe(true);
   });
 
-  it('rejects with a clear message when the label would push the note past the limit', async () => {
+  it('says so in the note when the label forces the model note to be shortened', async () => {
     const r = await unauthorisedReject('n'.repeat(3990));
-    expect(r.ok).toBe(false);
-    if (!r.ok) expect(r.errors[0]).toMatch(/note is too long/i);
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    const note = r.batch.changes[0].note;
+    expect(note.length).toBeLessThanOrEqual(4000);
+    expect(note.startsWith('Unresolved:')).toBe(true);
+    expect(note).toMatch(/model note shortened by \d+ characters\]$/);
+  });
+
+  it('never splits an emoji when shortening', async () => {
+    const r = await unauthorisedReject('🙂'.repeat(1995));
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.batch.changes[0].note).not.toMatch(/[\uD800-\uDBFF](?![\uDC00-\uDFFF])/);
   });
 });
 

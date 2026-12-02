@@ -40,11 +40,20 @@ export async function safePath(projectDir: string, path: string): Promise<string
   }
   return target;
 }
+// Replaced files keep their mode. New files are private inside .threadlatch/
+// (memory can hold source conversations) and normal (644) elsewhere.
+async function targetMode(path: string): Promise<number> {
+  const existing = await lstat(path).catch(() => null);
+  if (existing) return existing.mode & 0o777;
+  return path.split(/[\\/]/).includes('.threadlatch') ? 0o600 : 0o644;
+}
 export async function atomicWrite(path: string, data: string) {
   const temp = path + '.tmp-' + id();
+  const mode = await targetMode(path);
   let handle;
   try {
-    handle = await open(temp, 'wx', 0o600);
+    handle = await open(temp, 'wx', mode);
+    await handle.chmod(mode);
     await handle.writeFile(data, 'utf8');
     await handle.sync();
     await handle.close();
