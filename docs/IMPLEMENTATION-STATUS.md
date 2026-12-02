@@ -1,6 +1,6 @@
 # Implementation status
 
-Updated: 2026-11-07. Version: 0.1.0-preview.1, unreleased. This is an implementation and verification record, not a claim that every first-release gate is complete. The [original plan](superpowers/plans/2026-10-27-threadlatch.md) remains the specification.
+Updated: 2026-11-07. Version: 0.1.0-preview.1, unreleased. This is an implementation and verification record, not a claim that every first-release gate is complete. The [original plan](plans/2026-10-27-threadlatch.md) remains the specification.
 
 The [2026-11-07 hardening checkpoint](evaluations/2026-11-07-preview-hardening.md) supersedes local counts below: 92 unit/integration tests, 24 production Chromium E2E tests and all six required scripts passed on Windows/Node 22.23.4. It fixes source-selection widening, stale explicit scopes, competing automatic selections and misleading CLI auxiliary-write failures. Guided EN/TR review, request states, retained in-session drafts, memory filters, historical inspection and target-session runner checks are implemented. Independent review findings were fixed and checked; provider, participant and assistive-technology gates remain open. Earlier dated evidence below remains historical.
 

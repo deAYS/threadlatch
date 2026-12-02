@@ -1,4 +1,4 @@
-# Implementation-session handoff
+# Contributor handoff
 
 Repository: <https://github.com/deAYS/threadlatch>
 
@@ -12,7 +12,7 @@ The [latest verification checkpoint](evaluations/2026-10-29-release-readiness.md
 
 Use Node.js 22 (22.12 or later), 24 or 26; CI runs the full suite on each. Other Node versions are not tested runtime support. Keep private session/provider logs and personal work artifacts outside public commits; publish only reviewed synthetic evaluation evidence. The CLI tarball includes skill assets; the web build includes neither the CLI nor install manifests.
 
-Read `docs/superpowers/plans/2026-10-27-threadlatch.md` before changing the implementation. This document records repository readiness and integration boundaries for contributors.
+Read `docs/plans/2026-10-27-threadlatch.md` before changing the implementation. This document records repository readiness and integration boundaries for contributors.
 
 ## Historical starting scope (before implementation)
 

@@ -8,7 +8,6 @@ test-results/
 .env
 .env.*
 !.env.example
-.superpowers/
 .threadlatch/
 .DS_Store
 Thumbs.db

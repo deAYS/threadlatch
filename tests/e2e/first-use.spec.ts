@@ -29,7 +29,7 @@ for (const lang of ['en', 'tr']) {
         (document.activeElement as HTMLElement)?.blur();
       });
       await page.screenshot({
-        path: `.superpowers/visual/2026-11-07-${lang}-${width}-memory.png`,
+        path: `test-results/visual/2026-11-07-${lang}-${width}-memory.png`,
         fullPage: true,
       });
     }
@@ -142,7 +142,7 @@ for (const lang of ['en', 'tr']) {
         (document.activeElement as HTMLElement)?.blur();
       });
       await page.screenshot({
-        path: `.superpowers/visual/2026-11-07-${lang}-${width}-review.png`,
+        path: `test-results/visual/2026-11-07-${lang}-${width}-review.png`,
         fullPage: true,
       });
     }

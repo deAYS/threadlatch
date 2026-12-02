@@ -40,4 +40,4 @@ The initial design keeps data local and uses the AI tool the user already has. T
 
 ## Contribute
 
-Follow [the repository](https://github.com/deAYS/threadlatch) or share a use case in an issue using synthetic examples. Developers can read the [technical implementation plan](superpowers/plans/2026-10-27-threadlatch.md) and [coding-agent integration design](AGENT-INTEGRATION.md).
+Follow [the repository](https://github.com/deAYS/threadlatch) or share a use case in an issue using synthetic examples. Developers can read the [technical implementation plan](plans/2026-10-27-threadlatch.md) and [coding-agent integration design](AGENT-INTEGRATION.md).
