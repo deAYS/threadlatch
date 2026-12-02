@@ -4,7 +4,7 @@ import { resolve, join } from 'node:path';
 import assert from 'node:assert/strict';
 const npm = process.env.npm_execpath;
 if (!npm) throw new Error('Run through npm run test:package.');
-const scratch = resolve('.superpowers/package-check');
+const scratch = resolve('test-results/package-check');
 mkdirSync(scratch, { recursive: true });
 const packed = JSON.parse(
   execFileSync(process.execPath, [npm, 'pack', '--json', '--pack-destination', scratch], {

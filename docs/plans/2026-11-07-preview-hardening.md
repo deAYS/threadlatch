@@ -12,7 +12,7 @@
 
 ## Constraints
 
-- Continue from `889bb02` / `codex/implement-v1`, coordinate with draft PR #1; no second PR, deployment, merge, publication, provider retries or global runtime changes.
+- Continue from `889bb02` on the preview branch (now `feat/v0.1-preview`), coordinate with draft PR #1; no second PR, deployment, merge, publication, provider retries or global runtime changes.
 - Preserve existing projects, installed agent instructions and user edits. No private conversations or credentials in public artifacts.
 - Tests must fail for each reported regression before its production fix.
 - Provider account and participant trials remain separate open gates.
@@ -79,5 +79,5 @@ Files: `src/agents/doctor.ts`, `src/agents/setup.ts`, `src/cli/commands.ts`, can
 
 ## Execution notes
 
-- 2026-11-07: clean local/remote starting branch at `889bb02`; isolated local branch `codex/preview-hardening`. Node 22.23.4, 83/83 baseline tests pass.
+- 2026-11-07: clean local/remote starting branch at `889bb02`; isolated local hardening branch. Node 22.23.4, 83/83 baseline tests pass.
 - Ruling: proceed directly under the user's detailed spec and authorization to start; routine product choices do not require a separate design approval round. Keep all implementation in this existing checkout on a separate local branch.

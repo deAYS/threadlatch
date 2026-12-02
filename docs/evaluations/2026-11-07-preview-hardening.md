@@ -1,6 +1,6 @@
 # Preview hardening verification — 2026-11-07
 
-Version remains `0.1.0-preview.1`, protocol v1, extraction prompt 2. Starting local and remote PR branch: `codex/implement-v1` at `889bb02aabd973b34715dd9b23ac0beb81b9a546`. PR #1 was verified open and draft. Work was developed on `codex/preview-hardening` from that commit. No application deployment, main merge, stable tag or npm publication is part of this change.
+Version remains `0.1.0-preview.1`, protocol v1, extraction prompt 2. Starting PR branch (now `feat/v0.1-preview`) at `889bb02aabd973b34715dd9b23ac0beb81b9a546`. PR #1 was verified open and draft. Work was developed on a separate hardening branch from that commit. No application deployment, main merge, stable tag or npm publication is part of this change.
 
 All sources, replies and filesystem faults below are synthetic. Screenshots contain only the example project and synthetic text. No private conversation or provider log is included.
 
