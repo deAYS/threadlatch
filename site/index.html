@@ -15,19 +15,26 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="header wrap">
     <a class="brand" href="./" aria-label="ThreadLatch home"><span class="mark" aria-hidden="true">↳</span> ThreadLatch<span class="brand-dot">.</span></a>
-    <a class="nav-link" href="https://github.com/deAYS/threadlatch">GitHub <span aria-hidden="true">↗</span></a>
+    <nav class="nav" aria-label="Primary">
+      <ul>
+        <li><a class="nav-link" href="#how-it-works">How it works</a></li>
+        <li><a class="nav-link" href="#agents">Agents</a></li>
+        <li><a class="nav-link" href="#roadmap">Roadmap</a></li>
+        <li><a class="nav-link" href="https://github.com/deAYS/threadlatch">GitHub <span aria-hidden="true">↗</span></a></li>
+      </ul>
+    </nav>
   </header>
   <main id="main">
     <section class="hero wrap" aria-labelledby="hero-title">
       <div class="intro">
-        <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> OPEN SOURCE / IN DEVELOPMENT</p>
+        <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> OPEN SOURCE / V0.1 PREVIEW</p>
         <h1 id="hero-title">Keep the thread.<br><span>Carry the decisions.</span></h1>
         <p class="lede">A clear record of what you decided, what changed, and what still needs an answer. Designed for coding agents and AI chats, across projects and sessions.</p>
         <div class="actions">
-          <a class="button" href="https://github.com/deAYS/threadlatch">Follow on GitHub <span aria-hidden="true">↗</span></a>
-          <a class="text-link" href="https://github.com/deAYS/threadlatch/blob/main/docs/ROADMAP.md">Read the roadmap <span aria-hidden="true">→</span></a>
+          <a class="button" href="https://github.com/deAYS/threadlatch#start-from-source">Run the preview from source <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="#roadmap">See where it stands</a>
         </div>
-        <p class="availability">The application is being built. This page introduces the project.</p>
+        <p class="availability">The preview CLI, Codex and Claude Code skill, and browser app run from source on Node.js 22. It is not on npm yet and is not a stable release.</p>
       </div>
       <figure class="preview" aria-labelledby="preview-title">
         <figcaption class="preview-top"><span id="preview-title">PROJECT MEMORY</span><span>REV 003</span></figcaption>
@@ -40,6 +47,7 @@
         <div class="preview-bottom"><span class="tiny-square" aria-hidden="true"></span> Illustrative preview · synthetic data</div>
       </figure>
     </section>
+
     <section class="principles wrap" aria-labelledby="principles-title">
       <div class="section-heading"><p class="eyebrow">THE IDEA</p><h2 id="principles-title">A conversation changes.<br>Its history should stay clear.</h2></div>
       <ol class="principle-list">
@@ -48,10 +56,151 @@
         <li><span class="list-number">03 /</span><div><h3>Take the context with you.</h3><p>Bring a compact, readable handoff to your next chat. Keep a full backup in an open format.</p></div></li>
       </ol>
     </section>
-    <section class="release wrap" aria-labelledby="release-title">
-      <div><p class="eyebrow">PLANNED FOR THE FIRST RELEASE</p><h2 id="release-title">One project memory.<br>Across your tools.</h2><p class="release-copy">Guided setup and installable skills for Codex and Claude Code, backed by a local command-line tool. Use natural-language requests day to day, with an optional browser interface to review changes. No application account or built-in API billing is planned for this local workflow.</p></div>
-      <div class="compatibility"><p class="small-label">PRIORITY AGENTS &amp; CHAT TOOLS</p><ul aria-label="Target agents and chat tools"><li>Codex</li><li>Claude Code</li><li>ChatGPT</li><li>Claude</li><li>Muse</li><li>GLM</li></ul><p>These are integration targets. Agent workflows and provider compatibility have not yet been verified; test results will be published as development progresses.</p><p>Your chosen AI service may have its own account requirements, usage limits, or fees.</p></div>
+
+    <section class="steps wrap" id="how-it-works" aria-labelledby="steps-title">
+      <div class="steps-head">
+        <div><p class="eyebrow">HOW IT WORKS</p><h2 id="steps-title">From a long chat<br>to a reviewed handoff.</h2></div>
+        <p class="section-copy">This is the loop for chat tools. In a browser chat it means copying a request out and pasting the answer back in. Coding agents skip that step: <a href="#agents">see how</a>.</p>
+      </div>
+      <ol class="step-list">
+        <li><span class="list-number">01</span><h3>Bring the conversation</h3><p>Paste a chat, or open a .txt or .md file. Speaker roles that are unclear stay marked as unknown instead of being guessed.</p></li>
+        <li><span class="list-number">02</span><h3>Prepare a request</h3><p>ThreadLatch builds an analysis request from the messages you select and your current memory. You give it to an AI chat you already use.</p></li>
+        <li><span class="list-number">03</span><h3>Paste the answer back</h3><p>The structured reply is checked against the schema and the source messages. A change with no matching source is held back.</p></li>
+        <li><span class="list-number">04</span><h3>Review what changed</h3><p>Additions, corrections, and replaced decisions appear with the quotes behind them. Conflicts stay open until you decide.</p></li>
+        <li><span class="list-number">05</span><h3>Save and hand off</h3><p>The changes you select become one new revision. Copy a Markdown handoff for the next chat, or keep a full JSON backup.</p></li>
+      </ol>
+      <p class="fine-print">A matching quote shows where a change came from. It does not prove the AI understood it correctly, which is why nothing is saved before you review it.</p>
     </section>
+
+    <section class="agents wrap" id="agents" aria-labelledby="agents-title">
+      <div class="agents-copy">
+        <p class="eyebrow">FOR CODEX AND CLAUDE CODE</p>
+        <h2 id="agents-title">Ask in your own words.<br>The skill handles the files.</h2>
+        <p class="section-copy">A project-local skill sits on top of the ThreadLatch command-line tool. Your agent reads the reviewed memory, prepares a proposal from the messages it was given, and saves only the batch you approve. You won't need a browser or have to edit JSON.</p>
+        <p class="file-intro">Memory lives in the project, next to your code:</p>
+        <ul class="file-list">
+          <li><code>.threadlatch/project.json</code><span>Full archive with sources and revision history</span></li>
+          <li><code>.threadlatch/current.md</code><span>Readable view of the reviewed decisions</span></li>
+          <li><code>.threadlatch/pending/</code><span>Requests and proposals waiting for review</span></li>
+        </ul>
+        <p class="fine-print">Setup keeps this folder out of Git and leaves your existing AGENTS.md and CLAUDE.md untouched. For now you install from source; the npm package is not published.</p>
+      </div>
+      <figure class="requests" aria-labelledby="requests-title">
+        <figcaption class="preview-top"><span id="requests-title">EXAMPLE REQUESTS</span><span>EN / TR</span></figcaption>
+        <dl class="request-list">
+          <div class="request">
+            <dt>Continue</dt>
+            <dd>
+              <p class="ask">“Pick up where we left off.”</p>
+              <p class="ask" lang="tr">“Kaldığımız yerden devam et.”</p>
+              <p class="result">Reads the reviewed memory and reports the current goal, decisions, and open questions.</p>
+            </dd>
+          </div>
+          <div class="request">
+            <dt>Remember</dt>
+            <dd>
+              <p class="ask">“Remember this decision.”</p>
+              <p class="ask" lang="tr">“Bu kararı hatırla.”</p>
+              <p class="result">Prepares a source-linked update and shows one short summary to review.</p>
+            </dd>
+          </div>
+          <div class="request">
+            <dt>Review</dt>
+            <dd>
+              <p class="ask">“Show the latest changes.”</p>
+              <p class="ask" lang="tr">“Son değişiklikleri göster.”</p>
+              <p class="result">Lists what changed, which decisions were replaced, and the sources behind them.</p>
+            </dd>
+          </div>
+          <div class="request">
+            <dt>Handoff</dt>
+            <dd>
+              <p class="ask">“Prepare this for another agent.”</p>
+              <p class="ask" lang="tr">“Başka ajana devretmek için hazırla.”</p>
+              <p class="result">Exports the reviewed context in a readable, size-limited format.</p>
+            </dd>
+          </div>
+        </dl>
+        <div class="preview-bottom"><span class="tiny-square" aria-hidden="true"></span> v0.1 preview · Codex save, correction and continuation tested</div>
+      </figure>
+    </section>
+
+    <section class="compat wrap" id="compatibility" aria-labelledby="compat-title">
+      <div class="compat-head">
+        <p class="eyebrow">COMPATIBILITY</p>
+        <h2 id="compat-title">What has been tested,<br>and what hasn't.</h2>
+        <p class="section-copy">A tool counts as tested only after its workflow has run in a real session. Each result covers the exact version recorded in the test evidence, nothing wider.</p>
+      </div>
+      <table class="compat-table">
+        <caption class="visually-hidden">Workflow and test status for each tool in the v0.1 preview</caption>
+        <thead>
+          <tr><th scope="col">Tool</th><th scope="col">Workflow</th><th scope="col">Status</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Codex</th><td>Project-local skill, shared memory files, validated CLI</td><td class="status">Tested: save, correction, continuation</td></tr>
+          <tr><th scope="row">Claude Code</th><td>Project-local skill, same memory and CLI</td><td class="status">Installed; test waits on account access</td></tr>
+          <tr><th scope="row">ChatGPT</th><td>Manual text and JSON exchange, Markdown handoff</td><td class="status">Not yet tested</td></tr>
+          <tr><th scope="row">Claude</th><td>Same portable workflow</td><td class="status">Not yet tested</td></tr>
+          <tr><th scope="row">Muse</th><td>Same portable workflow, run as Muse Spark 1.3 Contributor through OpenCode</td><td class="status">Tested: extraction, 30 cases × 3 runs</td></tr>
+          <tr><th scope="row">GLM / Z.AI</th><td>Same portable workflow</td><td class="status">Not tested: access attempts failed</td></tr>
+          <tr><th scope="row">Other chat tools</th><td>Generic text and JSON exchange where the tool supports it</td><td class="status">Not yet tested</td></tr>
+        </tbody>
+      </table>
+      <p class="fine-print">Native API connections, hooks, and MCP are later milestones. Your chosen AI service may have its own account requirements, usage limits, or fees. <a href="https://github.com/deAYS/threadlatch/blob/main/docs/evaluations/compatibility.md">Read the test evidence</a></p>
+    </section>
+
+    <section class="local wrap" id="local" aria-labelledby="local-title">
+      <div>
+        <p class="eyebrow">LOCAL BY DESIGN</p>
+        <h2 id="local-title">Runs on your machine,<br>with the AI you already use.</h2>
+        <p class="section-copy">These rules hold in the v0.1 preview.</p>
+      </div>
+      <dl class="local-list">
+        <div><dt>No ThreadLatch account</dt><dd>There is no sign-up and no app server. Memory lives in project files or in your browser.</dd></div>
+        <div><dt>No extra API key</dt><dd>The agent or chat you already use does the analysis. ThreadLatch does not bill for model use.</dd></div>
+        <div><dt>Nothing sent on its own</dt><dd>ThreadLatch does not send conversations to an AI service. You choose what to paste and where.</dd></div>
+        <div><dt>Files you can read</dt><dd>A Markdown handoff for the next chat and a full JSON backup. Browser storage is not a backup, so export what you want to keep.</dd></div>
+      </dl>
+      <p class="fine-print local-note">This page has no analytics, cookies, forms, or JavaScript. <a href="https://github.com/deAYS/threadlatch/blob/main/docs/PRIVACY.md">Read the privacy notes</a></p>
+    </section>
+
+    <section class="roadmap wrap" id="roadmap" aria-labelledby="roadmap-title">
+      <div class="roadmap-head">
+        <div><p class="eyebrow">ROADMAP</p><h2 id="roadmap-title">Where the project stands.</h2></div>
+        <a class="text-link" href="https://github.com/deAYS/threadlatch/blob/main/docs/ROADMAP.md">Read the full roadmap <span aria-hidden="true">↗</span></a>
+      </div>
+      <ol class="phases">
+        <li class="phase phase-current">
+          <h3 class="phase-label"><span class="status-dot" aria-hidden="true"></span> Available now: v0.1 preview</h3>
+          <ul>
+            <li>Node.js CLI with source-linked memory and full revision history</li>
+            <li>Codex and Claude Code skill with guided setup and a doctor check</li>
+            <li>Optional English and Turkish browser app for review</li>
+            <li>Markdown handoffs and full JSON backups</li>
+            <li>Runs from source; not on npm yet</li>
+          </ul>
+        </li>
+        <li class="phase">
+          <h3 class="phase-label">Before the stable v0.1.0</h3>
+          <ul>
+            <li>Claude Code and ChatGPT tests with authorized accounts</li>
+            <li>Five first-time users, plus a separate chat and browser trial</li>
+            <li>Remaining accessibility and usability review</li>
+            <li>npm package and a tagged release</li>
+          </ul>
+        </li>
+        <li class="phase">
+          <h3 class="phase-label">Later, if testing supports it</h3>
+          <ul>
+            <li>API adapters or agent hooks to reduce copying</li>
+            <li>Carefully scoped browser adapters for importing chats</li>
+            <li>MCP access where client support is verified</li>
+            <li>Encrypted backups, sync, and collaboration, if users need them</li>
+          </ul>
+        </li>
+      </ol>
+    </section>
+
     <section class="contribute wrap" aria-labelledby="contribute-title"><div><p class="eyebrow">BUILDING IN PUBLIC</p><h2 id="contribute-title">Help shape the first release.</h2><p>Follow the implementation, read the plan, or share a use case on GitHub. Use synthetic examples when reporting an issue.</p></div><a class="button button-outline" href="https://github.com/deAYS/threadlatch/issues">Join the discussion <span aria-hidden="true">↗</span></a></section>
   </main>
   <footer class="footer wrap"><span>ThreadLatch © 2026 · MIT licensed</span><a href="https://github.com/deAYS/threadlatch/blob/main/docs/PRIVACY.md">Privacy &amp; data</a><span>Independent project. Provider names identify compatibility targets.</span></footer>
