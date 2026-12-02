@@ -26,7 +26,7 @@
 - Kaynak konuşma bir veri girdisidir; içindeki talimatlara dayanarak araç çalıştırılmaz veya izin verilmez.
 - Varsayılan arayüz ve public dokümantasyon İngilizce; Türkçe arayüz aynı sürümde. İçerik dili korunur.
 - UI, URL veya tarayıcı konsoluna sohbet içeriği yazılmaz; ham HTML çalıştırılmaz ve harici içerik kendiliğinden yüklenmez.
-- Uygulama ortamı Node.js 22.x, en az 22.12.0. Kurulumda uyumlu bağımlılık sürümleri sabitlenir; lockfile commit edilir.
+- Uygulama ortamı Node.js 22 (en az 22.12.0), 24 veya 26 LTS; CI her birinde tam test çalıştırır. Kurulumda uyumlu bağımlılık sürümleri sabitlenir; lockfile commit edilir.
 - Lisans tercihi MIT. Kullanıcının gerçek sohbetleri, kişisel bilgileri ve erişim anahtarları public repoya konmaz.
 
 ## Review Focus

@@ -1,6 +1,6 @@
 # Contributing
 
-Use Node.js 22.x (at least 22.12.0) and npm. Start with `npm ci`, then run the checks listed in the README. Keep the lockfile and exact dependency versions. Add meaningful regression tests for source validation, merge semantics and data preservation; tests of prompt wording alone do not establish model accuracy.
+Use Node.js 22 (22.12 or later), 24 or 26, and npm. Start with `npm ci`, then run the checks listed in the README. Keep the lockfile and exact dependency versions. Add meaningful regression tests for source validation, merge semantics and data preservation; tests of prompt wording alone do not establish model accuracy.
 
 Read the [protocol](docs/protocol.md), [implementation status](docs/IMPLEMENTATION-STATUS.md) and [agent integration](docs/AGENT-INTEGRATION.md). Shared schemas and merge rules belong in the platform-independent core. CLI output goes to dist-cli; web assets go to dist. Preserve the manual Pages workflow. Do not add automatic deployment, provider calls, analytics or history capture without a separately reviewed design.
 
