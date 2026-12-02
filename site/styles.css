@@ -386,7 +386,7 @@ h3 {
 }
 .compat-table tbody th { font-weight: 650; white-space: nowrap; }
 .compat-table td { color: var(--muted); }
-.compat-table .status { white-space: nowrap; color: var(--ink); font-size: 13px; padding-right: 0; }
+.compat-table .status { width: 30%; min-width: 9em; color: var(--ink); font-size: 13px; padding-right: 0; }
 .compat .fine-print { margin-top: 0; }
 
 /* Local by design */
@@ -466,7 +466,7 @@ h3 {
   line-height: 1.8;
   color: var(--muted);
 }
-.footer a { font-weight: 600; }
+.footer a { display: inline-block; padding-block: 4px; font-weight: 600; }
 .footer span:last-child { max-width: 320px; text-align: right; }
 
 /* Wide screens */
