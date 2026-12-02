@@ -30,7 +30,7 @@ export function applyChanges(
       if (targets.has(c.targetItemId))
         throw new Error('Conflicting changes target the same item. Select one.');
       targets.add(c.targetItemId);
-      if (target?.pinned || (target?.origin === 'manual' && c.operation === 'supersede'))
+      if (target?.pinned || target?.origin === 'manual')
         throw new Error('Pinned or manually edited item requires manual review.');
       if (target?.status !== 'active' && target?.status !== 'proposed')
         throw new Error('Target is no longer current.');

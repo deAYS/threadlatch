@@ -5,8 +5,7 @@ export function proposeDiff(current: Revision, batch: ProposalBatch) {
     const blocked =
       batch.baseRevisionId !== current.id
         ? 'Stale revision'
-        : change.operation !== 'conflict' &&
-            (before?.pinned || (before?.origin === 'manual' && change.operation === 'supersede'))
+        : change.operation !== 'conflict' && (before?.pinned || before?.origin === 'manual')
           ? 'Manual review required'
           : null;
     const alternativeIds =

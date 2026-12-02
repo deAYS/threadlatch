@@ -7,7 +7,8 @@ const fixtures = JSON.parse(
 ) as Array<{ id: string; source: string; expectedCandidateStatus: string }>;
 it.each(fixtures)('enforces source role/intent guards: $id', async (fixture) => {
   const { request } = await scenario(fixture.source);
-  const batch = proposal(request, 'Candidate interpretation');
+  // The candidate restates its source; unrelated item text is covered in quote-authority.test.ts.
+  const batch = proposal(request, request.selectedMessages[0].text);
   const result = validateProposalBatch(JSON.stringify(batch), request);
   expect(result.ok).toBe(true);
   if (result.ok) expect(result.batch.changes[0].item?.status).toBe(fixture.expectedCandidateStatus);

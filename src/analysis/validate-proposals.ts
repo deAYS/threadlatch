@@ -4,7 +4,12 @@ import {
   type AnalysisRequest,
   type ProposalBatch,
 } from '../core/schema.js';
-import { clearUserStatement, activeProvenanceAllowed } from '../core/provenance.js';
+import {
+  clearUserStatement,
+  activeProvenanceAllowed,
+  quoteGrantsAuthority,
+  textSupportedByQuotes,
+} from '../core/provenance.js';
 import { errorCode, type ErrorCode } from '../core/errors.js';
 export type ValidationResult =
   | {
@@ -54,14 +59,24 @@ export function validateProposalBatch(raw: string, request: AnalysisRequest): Va
         matches.push({ ...e, positions });
         return m;
       });
-      const clearUser = sources.length > 0 && sources.every((m) => clearUserStatement(m));
+      const clearUser =
+        sources.length > 0 &&
+        sources.every((m) => clearUserStatement(m)) &&
+        c.evidence.every((e) => quoteGrantsAuthority(e.quote));
       const crossBranch = request.sourceRevisionIds.some((r) => r !== request.baseRevisionId);
       if (c.item?.origin === 'manual')
         throw new Error('Model output cannot claim manual provenance.');
       if (c.item) {
         if (!['active', 'proposed'].includes(c.item.status))
           throw new Error('New items must be active or proposed.');
-        if (!activeProvenanceAllowed({ ...c.item, evidence: c.evidence }, sources)) {
+        if (
+          !c.evidence.every((e) => quoteGrantsAuthority(e.quote)) ||
+          !activeProvenanceAllowed({ ...c.item, evidence: c.evidence }, sources) ||
+          !textSupportedByQuotes(
+            c.item.text,
+            c.evidence.map((e) => e.quote),
+          )
+        ) {
           c.item.status = 'proposed';
           if (!clearUser)
             c.item.origin = sources.every((m) => m.role === 'assistant')
