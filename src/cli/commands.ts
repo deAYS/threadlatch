@@ -22,7 +22,7 @@ import { proposeDiff } from '../core/propose-diff.js';
 import { buildHandoff } from '../export/handoff.js';
 import { manualEdit, restoreSnapshot, resolveConflict } from '../core/apply-changes.js';
 import { installSkills, removeSkills, VERSION, type Agent } from '../agents/install-skills.js';
-import { inspectSetup, supportedRuntime } from '../agents/doctor.js';
+import { inspectSetup, supportedRuntime, SUPPORTED_RUNTIMES } from '../agents/doctor.js';
 import { setup } from '../agents/setup.js';
 import { instructionHint } from '../agents/instruction-hints.js';
 import { WorkflowError } from '../core/errors.js';
@@ -117,7 +117,7 @@ export async function runCli(argv: string[], io: CliIO): Promise<number> {
     }
     const targets = command === 'setup' || command === 'skills' ? await agents() : [];
     if (!supportedRuntime())
-      throw new Error('Use Node.js 22.x, at least 22.12.0. No memory changes made.');
+      throw new Error(`Use ${SUPPORTED_RUNTIMES}. No memory changes made.`);
     if (command === 'setup' || command === 'skills') {
       const report =
         command === 'setup'

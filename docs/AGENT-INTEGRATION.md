@@ -18,7 +18,7 @@ The browser imports/exports the same archive for review. Browser and CLI stores 
 
 ## CLI operations
 
-The CLI provides `init`, `status`, `request`, `import`, `apply`, and `export`, plus setup/doctor, skill lifecycle, history, manual edits and restore. Run with Node 22.x (at least 22.12.0). Input files must stay inside the selected project. See the README for source and tarball installation.
+The CLI provides `init`, `status`, `request`, `import`, `apply`, and `export`, plus setup/doctor, skill lifecycle, history, manual edits and restore. Run with Node.js 22 (22.12 or later), 24 or 26. Input files must stay inside the selected project. See the README for source and tarball installation.
 
 1. Initialize project memory without replacing existing agent instructions.
 2. Ask a coding agent to read the generated `current.md` for relevant project context.

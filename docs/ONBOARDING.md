@@ -6,7 +6,7 @@ The [2026-11-07 hardening checkpoint](evaluations/2026-11-07-preview-hardening.m
 
 ## One-time setup
 
-Use Node.js 22.x (at least 22.12.0). From the source checkout run npm ci and npm run build:cli, then:
+Use Node.js 22 (22.12 or later), 24 or 26. From the source checkout run npm ci and npm run build:cli, then:
 
 ```sh
 node dist-cli/cli/index.js setup --project /path/to/project --agent both
@@ -48,7 +48,7 @@ The agent manages request IDs. Repair recreates helper files and prints the orig
 threadlatch doctor --project /path/to/project
 ```
 
-For a local dependency, replace threadlatch with node node_modules/threadlatch/dist-cli/cli/index.js. Doctor is read-only: runtime, built CLI, writable directory, archive, installed digests/version, and one next action. If the agent shell selects another Node version, use an explicit Node 22 executable; do not silently change global runtime settings.
+For a local dependency, replace threadlatch with node node_modules/threadlatch/dist-cli/cli/index.js. Doctor is read-only: runtime, built CLI, writable directory, archive, installed digests/version, and one next action. If the agent shell selects another Node version, use an explicit executable from a supported Node.js line; do not silently change global runtime settings.
 
 On Windows, a sandbox may run commands under a different account from your normal shell. If the correct user-scope Node executable itself returns “Access is denied”, check read/execute access for that sandbox identity on the trusted runtime directory. In the recorded Codex test, a permission correction limited to the installed Node 22 directory resolved this. Disabling the sandbox or changing permissions across the user profile is unnecessary. This runtime-launch problem occurs before ThreadLatch doctor can run.
 

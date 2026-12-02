@@ -5,9 +5,11 @@ import { spawnSync } from 'node:child_process';
 import { resolveCliRunner } from './cli-runner.js';
 import { FileProjectRepository, safePath } from '../storage/file-projects.js';
 import { readInstallManifest, digest, VERSION } from './install-skills.js';
+// Only Node.js LTS lines that CI runs the full suite on.
+export const SUPPORTED_RUNTIMES = 'Node.js 22 (22.12 or later), 24 or 26';
 export function supportedRuntime(version = process.versions.node) {
   const [major, minor] = version.split('.').map(Number);
-  return major === 22 && minor >= 12;
+  return (major === 22 && minor >= 12) || major === 24 || major === 26;
 }
 export type SetupReport = {
   ok: boolean;
@@ -19,9 +21,9 @@ export type SetupReport = {
 export async function inspectSetup(root: string): Promise<SetupReport> {
   const checks: SetupReport['checks'] = [
     {
-      name: 'Node.js 22.12+',
+      name: 'Node.js runtime',
       ok: supportedRuntime(),
-      action: 'Use Node.js 22 (at least 22.12.0).',
+      action: `Use ${SUPPORTED_RUNTIMES}.`,
     },
   ];
   try {
