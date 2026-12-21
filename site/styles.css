@@ -273,18 +273,7 @@ h3 {
 .tiny-square { flex: none; width: 6px; height: 6px; border: 1px solid var(--muted); }
 
 /* The idea */
-.principles {
-  border-top: 1px solid var(--line);
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 100px;
-  padding-block: 66px 72px;
-}
-.principle-list { padding: 0; margin: 0; list-style: none; }
-.principle-list li { display: flex; gap: 23px; padding: 0 0 22px; }
-.principle-list li + li { border-top: 1px solid var(--line); padding-top: 22px; }
-.principle-list li:last-child { padding-bottom: 0; }
-.principle-list p, .contribute p {
+.contribute p {
   font-size: 14px;
   line-height: 1.8;
   color: var(--muted);
@@ -481,7 +470,7 @@ h3 {
   .hero { gap: 35px; }
   h1 { letter-spacing: -2px; }
   .lede { font-size: 16px; }
-  .principles, .steps-head { gap: 55px; }
+  .steps-head { gap: 55px; }
   .actions { gap: 16px; }
   .button { gap: 17px; padding: 14px 16px; }
   .step-list { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 32px; }
@@ -509,7 +498,6 @@ h3 {
   h1 { font-size: clamp(38px, 8.2vw, 59px); letter-spacing: -2px; }
   .lede { font-size: 16px; max-width: 520px; }
   .preview { width: min(100% - 10px, 480px); margin-inline: auto; }
-  .principles { grid-template-columns: 1fr; padding-block: 45px; gap: 30px; }
   h2 { font-size: 28px; }
   .steps { padding-block: 48px 52px; }
   .steps-head { grid-template-columns: 1fr; gap: 18px; margin-bottom: 32px; }
@@ -538,3 +526,8 @@ h3 {
   html { scroll-behavior: auto; }
   * { transition: none !important; }
 }
+
+.example { border-top: 1px solid var(--line); padding-block: clamp(40px, 7vw, 96px); }
+.example .section-copy { max-width: 62ch; margin-block: 20px 36px; }
+.example figure { margin: 0; }
+.example img { display: block; width: 100%; height: auto; border: 1px solid #c8cec4; border-radius: 10px; }

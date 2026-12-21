@@ -1,60 +1,46 @@
 # ThreadLatch
 
-**Source-linked, portable project memory across coding agents and AI chats.**
+Keep project decisions across coding sessions. See which message changed a decision, review the change, then pick up the work in another agent.
 
-[Türkçe](README.tr.md) · [Implementation status](docs/IMPLEMENTATION-STATUS.md) · [Test evidence](docs/evaluations/compatibility.md)
+[Türkçe](README.tr.md) · [Get started](#start-from-source) · [Agent setup](docs/ONBOARDING.md) · [Compatibility](docs/evaluations/compatibility.md)
 
-**v0.1 preview.** The shared engine, Node CLI, project-local Codex/Claude Code skill installer and optional EN/TR web app are implemented. Provider evaluations and first-user trials remain release gates. The npm package is **not published**. The public project introduction is separate from the application.
+**v0.1 preview** · Local storage · MIT · Available from source
+
+> “Use SQLite for the prototype.”
+>
+> “Could we add cloud sync later?”
+
+ThreadLatch keeps SQLite as a decision and sync as an open question. If you change databases, the previous choice stays in the revision history. Review each proposal against the original quote before saving.
+
+![Reviewing source-linked changes in ThreadLatch](site/review.png)
 
 ## Start from source
 
-Use **Node.js 22 (22.12 or later), 24 or 26**, and npm. No ThreadLatch account or extra provider API key is required.
+Use Node.js 22.12+ on the 22.x line, 24.x or 26.x and npm. Build the CLI in the checkout.
 
 ```sh
 git clone https://github.com/deAYS/threadlatch.git
 cd threadlatch
 npm ci
 npm run build:cli
-node dist-cli/cli/index.js setup --project /path/to/project --agent both
 ```
 
-Replace the project path and quote paths with spaces. Choose codex or claude-code to install one skill. Setup preserves existing memory, instruction files and unrelated skills, and safely adds the private .threadlatch/ directory to ignore rules.
-
-The agent also needs access to the CLI. Build a local tarball with `npm pack`, then install it as a development dependency of your target project: `npm install --save-dev /path/to/threadlatch-0.1.0-preview.1.tgz`. The skill can use `node node_modules/threadlatch/dist-cli/cli/index.js`. Alternatively, make the CLI available on PATH with your normal npm installation. No published registry release is assumed. [Setup/update/removal guide](docs/ONBOARDING.md).
-
-Invoke **$threadlatch** in Codex or **/threadlatch** in Claude Code, then use:
-
-- “Pick up where we left off.” / “Kaldığımız yerden devam et.”
-- “Remember this decision.” / “Bu kararı hatırla.”
-- “Show the latest changes.” / “Son değişiklikleri göster.”
-- “Prepare a handoff for another agent.” / “Başka ajana devretmek için hazırla.”
-
-The skill handles source files, JSON and proposal IDs, presents one concise batch review and saves the selected changes through the validated CLI. Natural-language selection depends on the host; explicit invocation is the fallback. Sources grant no tool permissions. Hidden chat history is not captured.
-
-## Optional browser
-
-Run `npm run dev` and open the displayed local URL ending in /threadlatch/. Open the synthetic example or create a project. Paste a conversation → preview roles and message selection → prepare an analysis request → give it to your AI tool → paste its JSON response → review → save selected changes. Nothing is sent automatically; the browser workflow includes copy/paste.
-
-Current memory, review, sources/history, manual edits, pinning and revision restoration share the CLI's rules. Markdown exports bounded current context; JSON preserves every source, revision and pending analysis. Duplicate browser imports open a separate project. CLI restore only initializes an empty memory directory. The stores do not silently synchronize.
-
-## Verification
+In the **target npm project**, replace the path below with the absolute path to your checkout. Choose `codex`, `claude-code` or `both`. This adds a local development dependency and updates your npm files. Keep the checkout available for reinstalls.
 
 ```sh
-npm run typecheck
-npm run lint
-npm test
-npm run build
-npm run test:package
-npx --no-install playwright install chromium
-npm run test:e2e
+npm install --save-dev --install-links "/path/to/threadlatch"
+npx --no-install threadlatch setup --agent both --output human
+npx --no-install threadlatch doctor --output human
 ```
 
-Windows/Node 22 package tests and real Chromium tests run locally. Linux/macOS checks run in CI; see the compatibility evidence and current PR checks for exact results. Tests cover source matching, examples/suggestions, stale revisions, replay, branches, immutable history, locks, symlinks, package assets, install/removal preservation, Unicode paths, reload/backup/restore, two-tab races, quota rollback, EN/TR, mobile layout and accessibility. The recorded Codex skill/CLI path and Muse prompt-2 extraction threshold passed; other host/provider tests and five first-time participants remain pending. Model accuracy is evaluated separately. [Exact results and pending gates](docs/evaluations/compatibility.md).
+Open the project in your agent. Invoke `$threadlatch` in Codex or `/threadlatch` in Claude Code. Try “Remember this decision” with a short excerpt, review the proposed changes and approve the ones to keep. In a new session ask “Where did we leave off?”
 
-## Data boundaries
+Setup preserves existing memory and agent instructions. It adds `.threadlatch/` to `.gitignore`. Check the [setup guide](docs/ONBOARDING.md) for updates, recovery and other installation options.
 
-Memory stays in .threadlatch/ or IndexedDB. Storage is **unencrypted** and is not backup or device sync. Export JSON before clearing browser data or changing origins. AI services see the request when you or your agent explicitly give it to them. A matching quote verifies a substring, not its interpretation. Examples, suggestions, assumptions and ambiguous assent remain proposed; manual wording retains historical evidence without claiming that evidence verifies the new text.
+## Try the browser
 
-No analytics, remote fonts, automatic history capture, native provider APIs, hooks or MCP integration. [Privacy](docs/PRIVACY.md) · [Protocol](docs/protocol.md) · [Agent integration](docs/AGENT-INTEGRATION.md).
+Run `npm run dev` in the checkout. Open the local URL and choose the example project. For your own conversation, select messages, copy the request to your AI tool and paste its JSON response back for review.
 
-The existing [Pages workflow](docs/GITHUB-PAGES.md) remains manual. Stable tagging and application publication require the remaining release checks. [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [MIT](LICENSE). Independent project; providers do not endorse it. Use synthetic conversations in public reports; never share private chats or credentials.
+The browser and CLI keep separate stores. Transfer a complete project with a JSON backup or share a shorter Markdown handoff. Storage is **unencrypted**. Review what you share with an AI service and keep private conversations out of Git.
+
+[Privacy](docs/PRIVACY.md) · [Protocol](docs/protocol.md) · [Roadmap](docs/ROADMAP.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [MIT](LICENSE)
