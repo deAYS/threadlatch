@@ -1,0 +1,157 @@
+:root {
+  --paper: #f8f7ef;
+  --ink: #253c30;
+  --green: #3f684e;
+  --accent: #476c50;
+  --line: #d3d7c8;
+  --wash: #eef0e6;
+  --muted: #62705a;
+  --sans: 'Segoe UI', Arial, sans-serif;
+  --serif: Georgia, 'Times New Roman', serif;
+  --mono: 'Cascadia Code', Consolas, monospace;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 15px/1.6 var(--sans);
+}
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+button,
+select {
+  cursor: pointer;
+}
+button {
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  padding: 9px 15px;
+  border-radius: 5px;
+  font-weight: 600;
+  transition: background 0.15s;
+}
+button:hover:not(:disabled) {
+  background: var(--wash);
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+button.primary {
+  /* A recovery action can become primary after reload; don't fade its background
+     while the foreground has already changed to light text. */
+  transition: none;
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+button.primary:hover:not(:disabled) {
+  background: #34473f;
+}
+button.secondary {
+  transition: none;
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+button.secondary:hover:not(:disabled) {
+  background: #315845;
+}
+button.danger {
+  color: #982c20;
+  border-color: #b67165;
+}
+button.text-button {
+  border: 0;
+  padding: 4px 0;
+  font-size: 12px;
+  color: var(--green);
+}
+:focus-visible {
+  outline: 3px solid #a85d16;
+  outline-offset: 4px;
+}
+input,
+select,
+textarea {
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #fffefa;
+  color: var(--ink);
+  max-width: 100%;
+  padding: 10px 12px;
+}
+textarea {
+  display: block;
+  width: 100%;
+  resize: vertical;
+  min-height: 100px;
+  line-height: 1.6;
+  font-family: var(--mono);
+  font-size: 13px;
+}
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin: 15px 0 6px;
+}
+select {
+  width: 100%;
+}
+input[type='checkbox'] {
+  accent-color: var(--green);
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+h1 {
+  font: 500 clamp(34px, 4vw, 53px)/1.15 var(--serif);
+  letter-spacing: -1.8px;
+  margin-bottom: 18px;
+}
+h2 {
+  font-size: 20px;
+  line-height: 1.5;
+  font-weight: 500;
+}
+h3 {
+  font-size: 15px;
+}
+p {
+  overflow-wrap: anywhere;
+}
+pre,
+blockquote {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+blockquote {
+  margin: 12px 0;
+  border-left: 2px solid var(--line);
+  padding-left: 16px;
+  color: #42564c;
+}
+summary {
+  cursor: pointer;
+  font-size: 12px;
+  color: #46584c;
+}
+details {
+  margin-top: 12px;
+}
