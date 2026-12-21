@@ -29,32 +29,33 @@
       <div class="intro">
         <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> OPEN SOURCE / V0.1 PREVIEW</p>
         <h1 id="hero-title">Keep the thread.<br><span>Carry the decisions.</span></h1>
-        <p class="lede">A clear record of what you decided, what changed, and what still needs an answer. Designed for coding agents and AI chats, across projects and sessions.</p>
+        <p class="lede">Give your next coding session a head start. Bring the decisions, the messages behind them and the questions you still need to answer.</p>
         <div class="actions">
-          <a class="button" href="https://github.com/deAYS/threadlatch#start-from-source">Run the preview from source <span aria-hidden="true">↗</span></a>
-          <a class="text-link" href="#roadmap">See where it stands</a>
+          <a class="button" href="https://github.com/deAYS/threadlatch#start-from-source">Get started <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="#example">See an example</a>
         </div>
-        <p class="availability">The preview CLI, Codex and Claude Code skill, and browser app run from source on Node.js 22. It is not on npm yet and is not a stable release.</p>
+        <p class="availability">Install from source with Node.js 22.12+ (22.x), 24.x or 26.x.</p>
       </div>
       <figure class="preview" aria-labelledby="preview-title">
         <figcaption class="preview-top"><span id="preview-title">PROJECT MEMORY</span><span>REV 003</span></figcaption>
         <div class="preview-body">
-          <p class="project-name">Weekend reading list</p>
-          <div class="ledger-entry"><span class="entry-index">01</span><div><span class="pill active">Current decision</span><p>Save the list on this device.</p><span class="source">User · message 04</span></div><span class="entry-check" aria-hidden="true">✓</span></div>
-          <div class="ledger-entry"><span class="entry-index">02</span><div><span class="pill changed">Updated</span><p><s>Sort by title.</s><br>Sort by date added.</p><span class="source">Corrected in message 09</span></div><span class="entry-check" aria-hidden="true">↳</span></div>
-          <div class="ledger-entry"><span class="entry-index">03</span><div><span class="pill open">Open question</span><p>Should archived books stay searchable?</p><span class="source">No decision recorded</span></div><span class="entry-check" aria-hidden="true">?</span></div>
+          <p class="project-name">Atlas API</p>
+          <div class="ledger-entry"><span class="entry-index">01</span><div><span class="pill active">Current decision</span><p>Use OAuth for sign-in.</p><span class="source">User · message 04</span></div><span class="entry-check" aria-hidden="true">✓</span></div>
+          <div class="ledger-entry"><span class="entry-index">02</span><div><span class="pill changed">Updated</span><p><s>Use PostgreSQL.</s><br>Use SQLite for the prototype.</p><span class="source">Corrected in message 09</span></div><span class="entry-check" aria-hidden="true">↳</span></div>
+          <div class="ledger-entry"><span class="entry-index">03</span><div><span class="pill open">Open question</span><p>Should offline sync be supported?</p><span class="source">No decision recorded</span></div><span class="entry-check" aria-hidden="true">?</span></div>
         </div>
         <div class="preview-bottom"><span class="tiny-square" aria-hidden="true"></span> Illustrative preview · synthetic data</div>
       </figure>
     </section>
 
-    <section class="principles wrap" aria-labelledby="principles-title">
-      <div class="section-heading"><p class="eyebrow">THE IDEA</p><h2 id="principles-title">A conversation changes.<br>Its history should stay clear.</h2></div>
-      <ol class="principle-list">
-        <li><span class="list-number">01 /</span><div><h3>Know what is current.</h3><p>Keep decisions, suggestions, assumptions, and open questions distinct.</p></div></li>
-        <li><span class="list-number">02 /</span><div><h3>See what changed, and why.</h3><p>Trace a correction to the message behind it. Keep the earlier decision in its history.</p></div></li>
-        <li><span class="list-number">03 /</span><div><h3>Take the context with you.</h3><p>Bring a compact, readable handoff to your next chat. Keep a full backup in an open format.</p></div></li>
-      </ol>
+    <section class="example wrap" id="example" aria-labelledby="example-title">
+      <p class="eyebrow">FROM ONE SESSION TO THE NEXT</p>
+      <h2 id="example-title">Why did we switch to SQLite?</h2>
+      <p class="section-copy">Review the correction in the original chat. Save it, then ask your next agent to read the project memory. It can see why the prototype uses SQLite and that offline sync is still undecided.</p>
+      <figure>
+        <a href="./review.png"><img src="./review.png" alt="ThreadLatch browser review showing proposed memory changes and their source quotes" loading="lazy"></a>
+        <figcaption class="fine-print">Browser review with synthetic data · Open the screenshot for a closer look</figcaption>
+      </figure>
     </section>
 
     <section class="steps wrap" id="how-it-works" aria-labelledby="steps-title">
@@ -83,7 +84,7 @@
           <li><code>.threadlatch/current.md</code><span>Readable view of the reviewed decisions</span></li>
           <li><code>.threadlatch/pending/</code><span>Requests and proposals waiting for review</span></li>
         </ul>
-        <p class="fine-print">Setup keeps this folder out of Git and leaves your existing AGENTS.md and CLAUDE.md untouched. For now you install from source; the npm package is not published.</p>
+        <p class="fine-print">Setup adds .threadlatch/ to .gitignore and preserves existing agent instructions. Check for tracked files with doctor before sharing your project.</p>
       </div>
       <figure class="requests" aria-labelledby="requests-title">
         <figcaption class="preview-top"><span id="requests-title">EXAMPLE REQUESTS</span><span>EN / TR</span></figcaption>
@@ -128,8 +129,8 @@
     <section class="compat wrap" id="compatibility" aria-labelledby="compat-title">
       <div class="compat-head">
         <p class="eyebrow">COMPATIBILITY</p>
-        <h2 id="compat-title">What has been tested,<br>and what hasn't.</h2>
-        <p class="section-copy">A tool counts as tested only after its workflow has run in a real session. Each result covers the exact version recorded in the test evidence, nothing wider.</p>
+        <h2 id="compat-title">Tested workflows</h2>
+        <p class="section-copy">See which steps have been verified in a real session.</p>
       </div>
       <table class="compat-table">
         <caption class="visually-hidden">Workflow and test status for each tool in the v0.1 preview</caption>
@@ -138,12 +139,11 @@
         </thead>
         <tbody>
           <tr><th scope="row">Codex</th><td>Project-local skill, shared memory files, validated CLI</td><td class="status">Tested: save, correction, continuation</td></tr>
-          <tr><th scope="row">Claude Code</th><td>Project-local skill, same memory and CLI</td><td class="status">Installed; test waits on account access</td></tr>
-          <tr><th scope="row">ChatGPT</th><td>Manual text and JSON exchange, Markdown handoff</td><td class="status">Not yet tested</td></tr>
-          <tr><th scope="row">Claude</th><td>Same portable workflow</td><td class="status">Not yet tested</td></tr>
+          <tr><th scope="row">Claude Code</th><td>Project-local skill, same memory and CLI</td><td class="status">Installer tested · Model workflow unverified</td></tr>
+          <tr><th scope="row">ChatGPT</th><td>Manual text and JSON exchange, Markdown handoff</td><td class="status">Unverified</td></tr>
+          <tr><th scope="row">Claude</th><td>Same portable workflow</td><td class="status">Unverified</td></tr>
           <tr><th scope="row">Muse</th><td>Same portable workflow, run as Muse Spark 1.3 Contributor through OpenCode</td><td class="status">Tested: extraction, 30 cases × 3 runs</td></tr>
-          <tr><th scope="row">GLM / Z.AI</th><td>Same portable workflow</td><td class="status">Not tested: access attempts failed</td></tr>
-          <tr><th scope="row">Other chat tools</th><td>Generic text and JSON exchange where the tool supports it</td><td class="status">Not yet tested</td></tr>
+          <tr><th scope="row">GLM / Z.AI</th><td>Same portable workflow</td><td class="status">Unverified</td></tr>
         </tbody>
       </table>
       <p class="fine-print">Native API connections, hooks, and MCP are later milestones. Your chosen AI service may have its own account requirements, usage limits, or fees. <a href="https://github.com/deAYS/threadlatch/blob/main/docs/evaluations/compatibility.md">Read the test evidence</a></p>
@@ -177,13 +177,13 @@
             <li>Codex and Claude Code skill with guided setup and a doctor check</li>
             <li>Optional English and Turkish browser app for review</li>
             <li>Markdown handoffs and full JSON backups</li>
-            <li>Runs from source; not on npm yet</li>
+            <li>Available from source</li>
           </ul>
         </li>
         <li class="phase">
           <h3 class="phase-label">Before the stable v0.1.0</h3>
           <ul>
-            <li>Claude Code and ChatGPT tests with authorized accounts</li>
+            <li>Verify Claude Code and ChatGPT workflows</li>
             <li>Five first-time users, plus a separate chat and browser trial</li>
             <li>Remaining accessibility and usability review</li>
             <li>npm package and a tagged release</li>
@@ -201,7 +201,7 @@
       </ol>
     </section>
 
-    <section class="contribute wrap" aria-labelledby="contribute-title"><div><p class="eyebrow">BUILDING IN PUBLIC</p><h2 id="contribute-title">Help shape the first release.</h2><p>Follow the implementation, read the plan, or share a use case on GitHub. Use synthetic examples when reporting an issue.</p></div><a class="button button-outline" href="https://github.com/deAYS/threadlatch/issues">Join the discussion <span aria-hidden="true">↗</span></a></section>
+    <section class="contribute wrap" aria-labelledby="contribute-title"><div><p class="eyebrow">BUILDING IN PUBLIC</p><h2 id="contribute-title">Help shape the first release.</h2><p>Share a use case or report a problem on GitHub. Use synthetic examples when reporting an issue.</p></div><a class="button button-outline" href="https://github.com/deAYS/threadlatch/issues">Join the discussion <span aria-hidden="true">↗</span></a></section>
   </main>
   <footer class="footer wrap"><span>ThreadLatch © 2026 · MIT licensed</span><a href="https://github.com/deAYS/threadlatch/blob/main/docs/PRIVACY.md">Privacy &amp; data</a><span>Independent project. Provider names identify compatibility targets.</span></footer>
 </body>
