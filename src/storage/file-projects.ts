@@ -97,19 +97,23 @@ function projection(a: ProjectArchive): string {
     : '# ThreadLatch\n\nMemory exceeds the bounded projection. Narrow the scope before export; no content was silently dropped.\n';
   return `<!-- revision: ${a.project.currentRevisionId}; sha256: ${createHash('sha256').update(body).digest('hex')} -->\n${body}`;
 }
+export async function ensureMemoryIgnored(root: string) {
+  const ignorePath = await safePath(root, '.gitignore');
+  const ignore = (await exists(ignorePath)) ? await readFile(ignorePath, 'utf8') : '';
+  if (!ignore.split(/\r?\n/).includes('.threadlatch/'))
+    await atomicWrite(
+      ignorePath,
+      ignore + (ignore && !ignore.endsWith('\n') ? '\n' : '') + '.threadlatch/\n',
+    );
+}
+
 export class FileProjectRepository {
   async init(root: string, title: string, seed?: ProjectArchive): Promise<ProjectArchive> {
     return withProjectLock(root, async () => {
       const path = await safePath(root, '.threadlatch/project.json');
       if (await exists(path))
         throw new Error('Project memory already exists. Use status or setup.');
-      const ignorePath = await safePath(root, '.gitignore');
-      const ignore = (await exists(ignorePath)) ? await readFile(ignorePath, 'utf8') : '';
-      if (!ignore.split(/\r?\n/).includes('.threadlatch/'))
-        await atomicWrite(
-          ignorePath,
-          ignore + (ignore && !ignore.endsWith('\n') ? '\n' : '') + '.threadlatch/\n',
-        );
+      await ensureMemoryIgnored(root);
       const a = seed ? parseArchive(JSON.stringify(seed)) : createProject(title);
       await mkdir(await safePath(root, '.threadlatch/pending'), { recursive: true, mode: 0o700 });
       await atomicWrite(path, serializeArchive(a));

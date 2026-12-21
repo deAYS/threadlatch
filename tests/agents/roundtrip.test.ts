@@ -15,7 +15,10 @@ beforeAll(async () => {
 });
 async function run(root: string, ...args: string[]) {
   try {
-    const r = await exec(process.execPath, [cli, ...args], { cwd: root });
+    const r = await exec(process.execPath, [cli, ...args], {
+      cwd: root,
+      env: { ...process.env, PATH: '' },
+    });
     return { code: 0, ...r };
   } catch (e) {
     const r = e as { code: number; stdout: string; stderr: string };

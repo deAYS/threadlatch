@@ -5,7 +5,7 @@ import { spawnSync } from 'node:child_process';
 import { resolveCliRunner } from './cli-runner.js';
 import { FileProjectRepository, safePath } from '../storage/file-projects.js';
 import { readInstallManifest, digest, VERSION } from './install-skills.js';
-// Only Node.js LTS lines that CI runs the full suite on.
+// Keep in sync with package.json engines and the CI runtime matrix.
 export const SUPPORTED_RUNTIMES = 'Node.js 22 (22.12 or later), 24 or 26';
 export function supportedRuntime(version = process.versions.node) {
   const [major, minor] = version.split('.').map(Number);
@@ -18,7 +18,44 @@ export type SetupReport = {
   nextAction: string;
   runner: { node: string; cli: string } | null;
 };
-export async function inspectSetup(root: string): Promise<SetupReport> {
+async function gitProtection(root: string) {
+  const name = 'Git memory protection';
+  const git = (...args: string[]) =>
+    spawnSync('git', ['-C', root, ...args], { encoding: 'utf8', windowsHide: true, timeout: 5000 });
+  const repo = git('rev-parse', '--is-inside-work-tree');
+  const inGit = repo.stdout?.trim() === 'true';
+  if (inGit) {
+    const tracked = git('ls-files', '--', '.threadlatch/');
+    if (tracked.status !== 0)
+      return { name, ok: false, action: 'Check the Git index before committing project memory.' };
+    if (tracked.stdout)
+      return {
+        name,
+        ok: false,
+        action:
+          'Memory files are tracked by Git. Review the index and remove private files from tracking before committing.',
+      };
+    if (git('check-ignore', '-q', '--', '.threadlatch/').status !== 0)
+      return {
+        name,
+        ok: false,
+        action: 'Run setup and check for rules overriding .threadlatch/ in .gitignore.',
+      };
+  }
+  try {
+    const rules = await readFile(await safePath(root, '.gitignore'), 'utf8');
+    if (rules.split(/\r?\n/).includes('.threadlatch/'))
+      return {
+        name: inGit ? name : 'Local .gitignore rule (Git index unchecked)',
+        ok: true,
+        action: '',
+      };
+  } catch {
+    // An uninitialized project may have no ignore file yet.
+  }
+  return { name, ok: false, action: 'Run setup to restore the .threadlatch/ rule in .gitignore.' };
+}
+export async function inspectSetup(root: string, searchPath?: string): Promise<SetupReport> {
   const checks: SetupReport['checks'] = [
     {
       name: 'Node.js runtime',
@@ -37,7 +74,9 @@ export async function inspectSetup(root: string): Promise<SetupReport> {
     });
   }
   let runnerOk = false;
-  const runner = await resolveCliRunner(root);
+  const protection = await gitProtection(root);
+  if (protection) checks.push(protection);
+  const runner = await resolveCliRunner(root, searchPath);
   if (runner) {
     const result = spawnSync(process.execPath, [runner, 'version'], {
       cwd: root,
@@ -74,8 +113,13 @@ export async function inspectSetup(root: string): Promise<SetupReport> {
         'Run threadlatch setup --agent codex (or claude-code/both); preserve a corrupt archive before recovery.',
     });
   }
+  const invocations: string[] = [];
   try {
     const manifest = await readInstallManifest(root);
+    if (manifest.files.some((f) => f.path.startsWith('.agents/')))
+      invocations.push('$threadlatch in Codex');
+    if (manifest.files.some((f) => f.path.startsWith('.claude/')))
+      invocations.push('/threadlatch in Claude Code');
     if (!manifest.files.length)
       checks.push({
         name: 'Project skills',
@@ -113,6 +157,6 @@ export async function inspectSetup(root: string): Promise<SetupReport> {
     checks,
     nextAction:
       checks.find((c) => !c.ok)?.action ??
-      'Continue with $threadlatch in Codex or /threadlatch in Claude Code. If discovery has not refreshed, start a new session.',
+      `Continue with ${invocations.join(' or ')}. If the skill is missing, start a new session.`,
   };
 }
