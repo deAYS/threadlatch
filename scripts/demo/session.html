@@ -1,0 +1,206 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>ThreadLatch · Session walkthrough</title>
+<style>
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    background: #f4f3ed;
+    color: #202c25;
+    font:
+      24px 'Segoe UI',
+      sans-serif;
+    padding: 0 54px;
+  }
+  header,
+  footer,
+  nav,
+  .line {
+    display: flex;
+    align-items: center;
+  }
+  header {
+    height: 106px;
+    justify-content: space-between;
+  }
+
+  small,
+  nav,
+  footer {
+    font:
+      20px Consolas,
+      monospace;
+    letter-spacing: 1px;
+  }
+  small {
+    color: #566458;
+  }
+  main {
+    background: #17251f;
+    color: #f6f6ec;
+    border-radius: 18px;
+    height: 470px;
+    box-shadow: 7px 8px #dce2d4;
+    overflow: hidden;
+  }
+  nav {
+    border-bottom: 1px solid #40534a;
+    height: 76px;
+    padding: 0 40px;
+    color: #bdd0c3;
+    gap: 18px;
+  }
+  nav span {
+    margin-left: auto;
+  }
+  em {
+    font-style: normal;
+    color: #d5f18d;
+  }
+  section {
+    padding: 34px 40px;
+    font:
+      27px/1.5 Consolas,
+      monospace;
+  }
+  .line {
+    gap: 14px;
+  }
+  #ask {
+    display: block;
+    margin-left: 31px;
+    line-height: 1.25;
+  }
+  #ask:after {
+    content: '';
+    display: inline-block;
+    width: 12px;
+    height: 28px;
+    background: #d5f18d;
+    vertical-align: -4px;
+  }
+  .line:before {
+    content: '›';
+    color: #d5f18d;
+    font-size: 38px;
+  }
+  .line span:after {
+    content: '';
+    display: inline-block;
+    width: 12px;
+    height: 28px;
+    background: #d5f18d;
+    vertical-align: -4px;
+  }
+  article {
+    border-left: 4px solid #d5f18d;
+    padding: 4px 24px;
+    margin: 16px 0;
+    background: #21352a;
+  }
+  article small {
+    color: #b5cbbd;
+    font-size: 19px;
+  }
+  h1 {
+    margin: 5px 0;
+    font:
+      600 34px 'Segoe UI',
+      sans-serif;
+    letter-spacing: -0.5px;
+  }
+  #quote {
+    font-size: 23px;
+    color: #dae4d7;
+  }
+  #saved {
+    color: #d5f18d;
+    margin-left: 20px;
+    font-size: 23px;
+  }
+  footer {
+    height: 110px;
+    justify-content: space-between;
+    font-size: 23px;
+    letter-spacing: 0;
+  }
+  footer span {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  footer span:before {
+    content: attr(data-no);
+    background: #e2e5dc;
+    padding: 5px 10px;
+    border-radius: 6px;
+  }
+  hr {
+    border: 0;
+    border-top: 2px solid #ced3c8;
+    flex: 1;
+    margin: 0 24px;
+  }
+  [data-step='1'] .a:before,
+  [data-step='2'] .b:before,
+  [data-step='3'] .b:before,
+  [data-step='4'] .b:before,
+  [data-step='5'] .c:before,
+  [data-step='6'] .c:before {
+    background: #d4ee85;
+  }
+  [data-step='1'] article,
+  [data-step='1'] .answer,
+  [data-step='2'] .answer,
+  body:not([data-step='4']) #saved,
+  [data-step='5'] article {
+    display: none;
+  }
+  body:is([data-step='5'], [data-step='6']) .first,
+  body:not([data-step='5'], [data-step='6']) .second {
+    display: none;
+  }
+  body:not([data-step='1']) #ask:after,
+  [data-step='4'] #answer:after,
+  [data-step='6'] #next:after {
+    display: none;
+  }
+</style>
+<header>
+  <img src="../../site/brand.svg" width="232" alt="ThreadLatch" /><small
+    >ATLAS API &nbsp; / &nbsp; SKILL WALKTHROUGH</small
+  >
+</header>
+<main>
+  <nav>
+    <em>●</em> ~/atlas-api <span class="first">SESSION 01</span
+    ><span class="second">SESSION 02 &nbsp; / &nbsp; FRESH CONTEXT</span>
+  </nav>
+  <section class="first">
+    <div class="line"><em>$threadlatch</em> Remember this decision.</div>
+    <span id="ask"></span>
+    <article>
+      <small>PROPOSED DECISION &nbsp; · &nbsp; SOURCE MATCHED</small>
+      <h1 id="decision"></h1>
+      <small>User &nbsp;</small><span id="quote"></span>
+    </article>
+    <div class="line answer"><span id="answer"></span><strong id="saved"></strong></div>
+  </section>
+  <section class="second">
+    <div class="line"><em>$threadlatch</em><span id="next"></span></div>
+    <article>
+      <small>READ &nbsp; .threadlatch/current.md</small>
+      <h1>Decision <em>· active</em></h1>
+      <div id="recall"></div>
+    </article>
+  </section>
+</main>
+<footer>
+  <span data-no="01" class="a">Capture</span>
+  <hr />
+  <span data-no="02" class="b">Review &amp; save</span>
+  <hr />
+  <span data-no="03" class="c">Resume</span>
+</footer>

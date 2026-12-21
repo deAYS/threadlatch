@@ -63,25 +63,7 @@ code { font-family: var(--mono); }
   padding: 24px 0;
   border-bottom: 1px solid var(--line);
 }
-.brand {
-  font-size: 24px;
-  font-weight: 750;
-  letter-spacing: -1px;
-  text-decoration: none;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.brand-dot { color: var(--deep); margin-left: -8px; }
-.mark {
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  background: var(--green);
-  font-size: 32px;
-  line-height: 1;
-}
+.brand img { display: block; }
 .nav ul {
   display: flex;
   flex-wrap: wrap;
@@ -492,8 +474,11 @@ h3 {
 @media (max-width: 760px) {
   .wrap { width: calc(100% - 40px); }
   .header { padding-block: 16px; }
-  .nav ul { margin-left: -10px; }
-  .brand { font-size: 22px; }
+  .nav { width: 100%; }
+  .nav ul { justify-content: space-between; gap: 4px; }
+  .nav-link { font-size: clamp(12px, 3.7vw, 14px); padding-inline: 0; }
+  .nav-link span { margin-left: 4px; }
+  .brand img { width: 150px; height: auto; }
   .hero { grid-template-columns: 1fr; padding-block: 48px 60px; gap: 45px; }
   h1 { font-size: clamp(38px, 8.2vw, 59px); letter-spacing: -2px; }
   .lede { font-size: 16px; max-width: 520px; }
@@ -530,4 +515,4 @@ h3 {
 .example { border-top: 1px solid var(--line); padding-block: clamp(40px, 7vw, 96px); }
 .example .section-copy { max-width: 62ch; margin-block: 20px 36px; }
 .example figure { margin: 0; }
-.example img { display: block; width: 100%; height: auto; border: 1px solid #c8cec4; border-radius: 10px; }
+.example video { background: #17251f; display: block; width: 100%; height: auto; border: 1px solid #c8cec4; border-radius: 10px; }

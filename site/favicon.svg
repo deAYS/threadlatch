@@ -1,1 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#d9ee9b"/><path d="M20 15v23h27m-12-12 12 12-12 12" fill="none" stroke="#252a24" stroke-width="6" stroke-linecap="square" stroke-linejoin="miter"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>ThreadLatch</title>
+  <path fill="#17251F" d="M2 17C2 9.82 7.82 4 15 4H55C55 11.18 49.18 17 42 17H29V34C29 41.18 34.82 47 42 47H62C62 54.18 56.18 60 49 60H42C27.64 60 16 48.36 16 34V17Z"/>
+  <path fill="#79A42B" d="M34 22H47V29H62V42H47C39.82 42 34 36.18 34 29Z"/>
+</svg>

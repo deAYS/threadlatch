@@ -94,12 +94,12 @@ export function App() {
       </a>
       <aside className="sidebar" aria-label="ThreadLatch">
         <div className="brand">
-          <span className="brand-mark" aria-hidden="true">
-            ╋
-          </span>
-          <span>
-            ThreadLatch<span className="brand-sub">PROJECT MEMORY</span>
-          </span>
+          <img
+            src={new URL('../../site/brand.svg', import.meta.url).href}
+            alt="ThreadLatch"
+            width="164"
+            height="32"
+          />
         </div>
         <span className="preview-badge">{t('previewBadge')}</span>
         <div className="project-picker">

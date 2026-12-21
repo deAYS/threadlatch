@@ -7,11 +7,19 @@ test('source HTML stays text and memory operations send no external requests', a
     unexpected.push(r.url());
   });
   await page.getByRole('button', { name: 'Add conversation', exact: true }).click();
-  await page
-    .getByLabel('Conversation text')
-    .fill('User: <img src="https://invalid.test/pixel" onerror="alert(1)">');
+  const source = 'User: <img src="https://invalid.test/pixel" onerror="alert(1)">';
+  await page.getByLabel('Conversation text').fill(source);
   await page.getByRole('button', { name: 'Preview source', exact: true }).click();
-  await expect(page.locator('img')).toHaveCount(0);
+  await expect(page.getByLabel('Message 1', { exact: true })).toHaveValue(source);
+  await expect(page.locator('img')).toHaveCount(1);
+  const logo = page.locator('.brand img');
+  await expect(logo).toHaveAttribute('alt', 'ThreadLatch');
+  expect(
+    await logo.evaluate(
+      (img: HTMLImageElement) =>
+        img.src.startsWith('data:image/svg+xml') || new URL(img.src).origin === location.origin,
+    ),
+  ).toBe(true);
   await page.getByRole('button', { name: 'Prepare analysis', exact: true }).click();
   await page.getByRole('button', { name: 'Export & handoff', exact: true }).click();
   expect(unexpected).toEqual([]);
