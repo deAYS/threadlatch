@@ -6,13 +6,12 @@ Bir kararı hangi mesajın değiştirdiğini görün, öneriyi gözden geçirin 
 
 **v0.1 önizleme** · Yerel depolama · MIT · Kaynaktan kurulum
 
-> “Prototipte SQLite kullanalım.”
->
-> “İleride bulut senkronizasyonu ekleyebilir miyiz?”
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="site/review-poster.png">
+  <img src="site/session.gif" width="1200" alt="SQLite kararını kaynak mesajla karşılaştırıp kaydedin ve yeni oturumda geri çağırın.">
+</picture>
 
-SQLite bir karar, senkronizasyon ise açık bir soru olarak kalır. Veritabanını değiştirirseniz eski karar geçmişte saklanır. Kaydetmeden önce önerileri kaynak mesajlarla karşılaştırabilirsiniz.
-
-![ThreadLatch değişiklik inceleme ekranı](docs/evaluations/assets/2026-11-07/2026-11-07-tr-1280-review.png)
+*Gerçek CLI verileriyle hazırlanmış örnek ajan diyaloğu.* [Tarayıcı demosunu izle (28 sn)](https://deays.github.io/threadlatch/#example)
 
 ## Kaynaktan kurulum
 

@@ -6,13 +6,12 @@ Keep project decisions across coding sessions. See which message changed a decis
 
 **v0.1 preview** · Local storage · MIT · Available from source
 
-> “Use SQLite for the prototype.”
->
-> “Could we add cloud sync later?”
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="site/review-poster.png">
+  <img src="site/session.gif" width="1200" alt="Review the SQLite decision against the original quote, save it and recall it in a fresh session.">
+</picture>
 
-ThreadLatch keeps SQLite as a decision and sync as an open question. If you change databases, the previous choice stays in the revision history. Review each proposal against the original quote before saving.
-
-![Reviewing source-linked changes in ThreadLatch](site/review.png)
+*Scripted agent dialogue using real CLI data.* [Watch the browser demo (28s)](https://deays.github.io/threadlatch/#example)
 
 ## Start from source
 

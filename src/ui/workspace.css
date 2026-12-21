@@ -13,28 +13,10 @@
   background: #eceee6;
   border-right: 1px solid var(--line);
 }
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-size: 22px;
-  font-weight: 700;
-  letter-spacing: -0.6px;
-}
-.brand-mark {
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 39px;
-  color: var(--green);
-  font-size: 38px;
-  line-height: 1;
-}
-.brand-sub {
+.brand img {
   display: block;
-  font: 9px var(--mono);
-  letter-spacing: 2px;
-  color: #586258;
+  max-width: 100%;
+  height: auto;
 }
 .preview-badge {
   font: 9px var(--mono);

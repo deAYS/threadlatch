@@ -44,9 +44,6 @@
     grid-template-columns: 1fr 90px;
     gap: 0 14px;
   }
-  .brand {
-    font-size: 21px;
-  }
   .preview-badge {
     margin: 0;
     align-self: center;
